@@ -382,7 +382,7 @@ name = "cuda-bindings"
 version = "13.5.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "cuda-pathfinder" },
+    { name = "cuda-pathfinder", marker = "(sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'extra-13-kri-local-rag-cpu') or (extra == 'extra-13-kri-local-rag-cpu' and extra == 'extra-13-kri-local-rag-gpu')" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/ab/2c/d293e815d9203a1ac0429eaaac9bafc404abc54a0211992a6145fa2c4392/cuda_bindings-13.5.0-cp314-cp314-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:da7fafa0eb222b980dc931281d1b53f822c34efb33e72ae14b0e1ce216232afd", size = 7471124, upload-time = "2026-11-05T12:06:19.966Z" },
@@ -413,40 +413,40 @@ wheels = [
 
 [package.optional-dependencies]
 cublas = [
-    { name = "nvidia-cublas", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra != 'extra-13-kri-local-rag-cpu' or platform_machine == 'AMD64' and sys_platform == 'win32' and extra != 'extra-13-kri-local-rag-cpu' or extra == 'extra-13-kri-local-rag-cpu' and extra == 'extra-13-kri-local-rag-gpu'" },
-    { name = "nvidia-cuda-nvrtc", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra != 'extra-13-kri-local-rag-cpu' or platform_machine == 'AMD64' and sys_platform == 'win32' and extra != 'extra-13-kri-local-rag-cpu' or extra == 'extra-13-kri-local-rag-cpu' and extra == 'extra-13-kri-local-rag-gpu'" },
+    { name = "nvidia-cublas", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux' and extra != 'extra-13-kri-local-rag-cpu') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra != 'extra-13-kri-local-rag-cpu') or (extra == 'extra-13-kri-local-rag-cpu' and extra == 'extra-13-kri-local-rag-gpu')" },
+    { name = "nvidia-cuda-nvrtc", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux' and extra != 'extra-13-kri-local-rag-cpu') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra != 'extra-13-kri-local-rag-cpu') or (extra == 'extra-13-kri-local-rag-cpu' and extra == 'extra-13-kri-local-rag-gpu')" },
 ]
 cudart = [
-    { name = "nvidia-cuda-runtime", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra != 'extra-13-kri-local-rag-cpu' or platform_machine == 'AMD64' and sys_platform == 'win32' and extra != 'extra-13-kri-local-rag-cpu' or extra == 'extra-13-kri-local-rag-cpu' and extra == 'extra-13-kri-local-rag-gpu'" },
+    { name = "nvidia-cuda-runtime", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux' and extra != 'extra-13-kri-local-rag-cpu') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra != 'extra-13-kri-local-rag-cpu') or (extra == 'extra-13-kri-local-rag-cpu' and extra == 'extra-13-kri-local-rag-gpu')" },
 ]
 cufft = [
-    { name = "nvidia-cufft", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra != 'extra-13-kri-local-rag-cpu' or platform_machine == 'AMD64' and sys_platform == 'win32' and extra != 'extra-13-kri-local-rag-cpu' or extra == 'extra-13-kri-local-rag-cpu' and extra == 'extra-13-kri-local-rag-gpu'" },
-    { name = "nvidia-nvjitlink", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra != 'extra-13-kri-local-rag-cpu' or platform_machine == 'AMD64' and sys_platform == 'win32' and extra != 'extra-13-kri-local-rag-cpu' or extra == 'extra-13-kri-local-rag-cpu' and extra == 'extra-13-kri-local-rag-gpu'" },
+    { name = "nvidia-cufft", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux' and extra != 'extra-13-kri-local-rag-cpu') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra != 'extra-13-kri-local-rag-cpu') or (extra == 'extra-13-kri-local-rag-cpu' and extra == 'extra-13-kri-local-rag-gpu')" },
+    { name = "nvidia-nvjitlink", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux' and extra != 'extra-13-kri-local-rag-cpu') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra != 'extra-13-kri-local-rag-cpu') or (extra == 'extra-13-kri-local-rag-cpu' and extra == 'extra-13-kri-local-rag-gpu')" },
 ]
 cufile = [
-    { name = "nvidia-cufile", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra != 'extra-13-kri-local-rag-cpu' or extra == 'extra-13-kri-local-rag-cpu' and extra == 'extra-13-kri-local-rag-gpu'" },
+    { name = "nvidia-cufile", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux' and extra != 'extra-13-kri-local-rag-cpu') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra != 'extra-13-kri-local-rag-cpu') or (extra == 'extra-13-kri-local-rag-cpu' and extra == 'extra-13-kri-local-rag-gpu')" },
 ]
 cupti = [
-    { name = "nvidia-cuda-cupti", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra != 'extra-13-kri-local-rag-cpu' or platform_machine == 'AMD64' and sys_platform == 'win32' and extra != 'extra-13-kri-local-rag-cpu' or extra == 'extra-13-kri-local-rag-cpu' and extra == 'extra-13-kri-local-rag-gpu'" },
+    { name = "nvidia-cuda-cupti", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux' and extra != 'extra-13-kri-local-rag-cpu') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra != 'extra-13-kri-local-rag-cpu') or (extra == 'extra-13-kri-local-rag-cpu' and extra == 'extra-13-kri-local-rag-gpu')" },
 ]
 cusolver = [
-    { name = "nvidia-cublas", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra != 'extra-13-kri-local-rag-cpu' or platform_machine == 'AMD64' and sys_platform == 'win32' and extra != 'extra-13-kri-local-rag-cpu' or extra == 'extra-13-kri-local-rag-cpu' and extra == 'extra-13-kri-local-rag-gpu'" },
-    { name = "nvidia-cusolver", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra != 'extra-13-kri-local-rag-cpu' or platform_machine == 'AMD64' and sys_platform == 'win32' and extra != 'extra-13-kri-local-rag-cpu' or extra == 'extra-13-kri-local-rag-cpu' and extra == 'extra-13-kri-local-rag-gpu'" },
-    { name = "nvidia-cusparse", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra != 'extra-13-kri-local-rag-cpu' or platform_machine == 'AMD64' and sys_platform == 'win32' and extra != 'extra-13-kri-local-rag-cpu' or extra == 'extra-13-kri-local-rag-cpu' and extra == 'extra-13-kri-local-rag-gpu'" },
-    { name = "nvidia-nvjitlink", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra != 'extra-13-kri-local-rag-cpu' or platform_machine == 'AMD64' and sys_platform == 'win32' and extra != 'extra-13-kri-local-rag-cpu' or extra == 'extra-13-kri-local-rag-cpu' and extra == 'extra-13-kri-local-rag-gpu'" },
+    { name = "nvidia-cublas", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux' and extra != 'extra-13-kri-local-rag-cpu') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra != 'extra-13-kri-local-rag-cpu') or (extra == 'extra-13-kri-local-rag-cpu' and extra == 'extra-13-kri-local-rag-gpu')" },
+    { name = "nvidia-cusolver", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux' and extra != 'extra-13-kri-local-rag-cpu') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra != 'extra-13-kri-local-rag-cpu') or (extra == 'extra-13-kri-local-rag-cpu' and extra == 'extra-13-kri-local-rag-gpu')" },
+    { name = "nvidia-cusparse", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux' and extra != 'extra-13-kri-local-rag-cpu') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra != 'extra-13-kri-local-rag-cpu') or (extra == 'extra-13-kri-local-rag-cpu' and extra == 'extra-13-kri-local-rag-gpu')" },
+    { name = "nvidia-nvjitlink", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux' and extra != 'extra-13-kri-local-rag-cpu') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra != 'extra-13-kri-local-rag-cpu') or (extra == 'extra-13-kri-local-rag-cpu' and extra == 'extra-13-kri-local-rag-gpu')" },
 ]
 cusparse = [
-    { name = "nvidia-cusparse", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra != 'extra-13-kri-local-rag-cpu' or platform_machine == 'AMD64' and sys_platform == 'win32' and extra != 'extra-13-kri-local-rag-cpu' or extra == 'extra-13-kri-local-rag-cpu' and extra == 'extra-13-kri-local-rag-gpu'" },
-    { name = "nvidia-nvjitlink", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra != 'extra-13-kri-local-rag-cpu' or platform_machine == 'AMD64' and sys_platform == 'win32' and extra != 'extra-13-kri-local-rag-cpu' or extra == 'extra-13-kri-local-rag-cpu' and extra == 'extra-13-kri-local-rag-gpu'" },
+    { name = "nvidia-cusparse", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux' and extra != 'extra-13-kri-local-rag-cpu') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra != 'extra-13-kri-local-rag-cpu') or (extra == 'extra-13-kri-local-rag-cpu' and extra == 'extra-13-kri-local-rag-gpu')" },
+    { name = "nvidia-nvjitlink", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux' and extra != 'extra-13-kri-local-rag-cpu') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra != 'extra-13-kri-local-rag-cpu') or (extra == 'extra-13-kri-local-rag-cpu' and extra == 'extra-13-kri-local-rag-gpu')" },
 ]
 nvjitlink = [
-    { name = "nvidia-nvjitlink", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra != 'extra-13-kri-local-rag-cpu' or platform_machine == 'AMD64' and sys_platform == 'win32' and extra != 'extra-13-kri-local-rag-cpu' or extra == 'extra-13-kri-local-rag-cpu' and extra == 'extra-13-kri-local-rag-gpu'" },
+    { name = "nvidia-nvjitlink", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux' and extra != 'extra-13-kri-local-rag-cpu') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra != 'extra-13-kri-local-rag-cpu') or (extra == 'extra-13-kri-local-rag-cpu' and extra == 'extra-13-kri-local-rag-gpu')" },
 ]
 nvrtc = [
-    { name = "nvidia-cuda-nvrtc", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra != 'extra-13-kri-local-rag-cpu' or platform_machine == 'AMD64' and sys_platform == 'win32' and extra != 'extra-13-kri-local-rag-cpu' or extra == 'extra-13-kri-local-rag-cpu' and extra == 'extra-13-kri-local-rag-gpu'" },
+    { name = "nvidia-cuda-nvrtc", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux' and extra != 'extra-13-kri-local-rag-cpu') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra != 'extra-13-kri-local-rag-cpu') or (extra == 'extra-13-kri-local-rag-cpu' and extra == 'extra-13-kri-local-rag-gpu')" },
 ]
 nvtx = [
-    { name = "nvidia-nvtx", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra != 'extra-13-kri-local-rag-cpu' or platform_machine == 'AMD64' and sys_platform == 'win32' and extra != 'extra-13-kri-local-rag-cpu' or extra == 'extra-13-kri-local-rag-cpu' and extra == 'extra-13-kri-local-rag-gpu'" },
+    { name = "nvidia-nvtx", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux' and extra != 'extra-13-kri-local-rag-cpu') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra != 'extra-13-kri-local-rag-cpu') or (extra == 'extra-13-kri-local-rag-cpu' and extra == 'extra-13-kri-local-rag-gpu')" },
 ]
 
 [[package]]
@@ -858,7 +858,7 @@ requires-dist = [
     { name = "langchain-core", specifier = ">=1.2.22,<2.0.0" },
     { name = "langchain-text-splitters", specifier = ">=1.1.2,<2.0.0" },
     { name = "numpy", specifier = ">=2.3.3,<3.0.0" },
-    { name = "pypdf", specifier = ">=6.13.3,<7.0.0" },
+    { name = "pypdf", specifier = ">=6.13.3,<8.0.0" },
     { name = "python-dotenv", specifier = ">=1.2.2,<2.0.0" },
     { name = "rich", specifier = ">=14.1.0,<16.0.0" },
     { name = "sentence-transformers", specifier = ">=5.6.0,<7.0.0" },
@@ -1183,7 +1183,7 @@ name = "nvidia-cublas"
 version = "13.4.1.3"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "nvidia-cuda-nvrtc" },
+    { name = "nvidia-cuda-nvrtc", marker = "(sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'extra-13-kri-local-rag-cpu') or (extra == 'extra-13-kri-local-rag-cpu' and extra == 'extra-13-kri-local-rag-gpu')" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/d0/a0/5cd9d4b08a8320f7ca150ee0d66c97e98092922e338336cb4b62da7500c3/nvidia_cublas-13.4.1.3-py3-none-manylinux_2_27_aarch64.whl", hash = "sha256:4eb1472bf92b741e7cf24da7978dde251b58ddec2092d9f6a04f3623eb4e9a15", size = 513048232, upload-time = "2026-07-16T09:45:07.751Z" },
@@ -1237,7 +1237,7 @@ name = "nvidia-cudnn-cu13"
 version = "9.26.0.51"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "nvidia-cublas" },
+    { name = "nvidia-cublas", marker = "(sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'extra-13-kri-local-rag-cpu') or (extra == 'extra-13-kri-local-rag-cpu' and extra == 'extra-13-kri-local-rag-gpu')" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/c5/1c/01e1dd3dec6ffe0baaff7e722b8946d867353d05a01301f128f1730fde0b/nvidia_cudnn_cu13-9.26.0.51-py3-none-manylinux_2_27_aarch64.whl", hash = "sha256:8e5b4f5eccff721416f70ecf4353172fc4d5cdd8ca869fe6f983a4a5b0147b20", size = 595329497, upload-time = "2026-09-10T16:45:39.945Z" },
@@ -1250,7 +1250,7 @@ name = "nvidia-cufft"
 version = "12.2.0.57"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "nvidia-nvjitlink" },
+    { name = "nvidia-nvjitlink", marker = "(sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'extra-13-kri-local-rag-cpu') or (extra == 'extra-13-kri-local-rag-cpu' and extra == 'extra-13-kri-local-rag-gpu')" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/07/8d/f650e6d527f9d22b5ded906c000eaebb037721c06d4ecd906df62f300979/nvidia_cufft-12.2.0.57-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:1ed438568ae1088ba2c25789d10205d4104b8b140b7bd942e39a787947a0fb74", size = 218244742, upload-time = "2026-07-16T09:47:08.76Z" },
@@ -1272,9 +1272,9 @@ name = "nvidia-cusolver"
 version = "12.2.0.11"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "nvidia-cublas" },
-    { name = "nvidia-cusparse" },
-    { name = "nvidia-nvjitlink" },
+    { name = "nvidia-cublas", marker = "(sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'extra-13-kri-local-rag-cpu') or (extra == 'extra-13-kri-local-rag-cpu' and extra == 'extra-13-kri-local-rag-gpu')" },
+    { name = "nvidia-cusparse", marker = "(sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'extra-13-kri-local-rag-cpu') or (extra == 'extra-13-kri-local-rag-cpu' and extra == 'extra-13-kri-local-rag-gpu')" },
+    { name = "nvidia-nvjitlink", marker = "(sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'extra-13-kri-local-rag-cpu') or (extra == 'extra-13-kri-local-rag-cpu' and extra == 'extra-13-kri-local-rag-gpu')" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/60/df/9e6b603f1d64040ce3e076e9bce1b78e2d588d0aabc9783f351cecd861ab/nvidia_cusolver-12.2.0.11-py3-none-manylinux_2_27_aarch64.whl", hash = "sha256:8be097fca28de6be0990ab216ee9b804dd51077e1d1d83acf6c9850650bdc64d", size = 250383075, upload-time = "2026-07-16T09:50:16.355Z" },
@@ -1287,7 +1287,7 @@ name = "nvidia-cusparse"
 version = "12.7.10.12"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "nvidia-nvjitlink" },
+    { name = "nvidia-nvjitlink", marker = "(sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'extra-13-kri-local-rag-cpu') or (extra == 'extra-13-kri-local-rag-cpu' and extra == 'extra-13-kri-local-rag-gpu')" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/60/35/abbd278fb6d039fcfb5175efa10a21007a11878bec59920d84854b47d766/nvidia_cusparse-12.7.10.12-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:597eff2cd83e3ab1d1e3a0dce9c9c879d77cf64ec2659bfdb5af6a5d02e7aaa9", size = 169043093, upload-time = "2026-07-16T09:51:37.058Z" },
@@ -1330,7 +1330,7 @@ name = "nvidia-nvshmem-cu13"
 version = "3.7.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "nvidia-cuda-cccl" },
+    { name = "nvidia-cuda-cccl", marker = "(sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'extra-13-kri-local-rag-cpu') or (extra == 'extra-13-kri-local-rag-cpu' and extra == 'extra-13-kri-local-rag-gpu')" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/81/11/1767ef120299972822a43aceffbc81ac813aad2089d817e36e4e12aa4c9c/nvidia_nvshmem_cu13-3.7.2-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:0e748308b9e0a8a8d81859353f3e6c98fbe85a85f652a915a2ba60149a0bd124", size = 135174619, upload-time = "2026-07-17T19:24:15.404Z" },
@@ -1621,11 +1621,11 @@ wheels = [
 
 [[package]]
 name = "pypdf"
-version = "6.21.4"
+version = "7.2.0"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/1e/e1/ec8f4d155c997c45917153a5521e60d6ee6389d68abdcbc8e44e564caffc/pypdf-6.21.4.tar.gz", hash = "sha256:c8817e3f888d47a087872ded69812c1ef30cacb871d6e053e0c00bbaf0bc2163", size = 7109255, upload-time = "2026-10-28T17:00:54.81Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/89/7b/5dff016bef001c3556c5fdd7645ec80251b78bb496b049d2ab9ec497b087/pypdf-7.2.0.tar.gz", hash = "sha256:b2c637b6f0be3def1f762fd8be20118736bafdffc75badab80db003d7a9ed110", size = 7253070, upload-time = "2026-11-26T15:38:53.825Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/3f/4b/77e8ad4ac42c9d93600f40541a50e9feb3a61d2bbee2d76f659346072051/pypdf-6.21.4-py3-none-any.whl", hash = "sha256:33e4fb41ca352810eb4e9838aa0d82d6888a5f8bf682f43e99cce5faa666255c", size = 410430, upload-time = "2026-10-28T17:00:53.146Z" },
+    { url = "https://files.pythonhosted.org/packages/9d/b5/36b52010264f40f35fcd469f62586c0d88753c16682f2e156c42347f884b/pypdf-7.2.0-py3-none-any.whl", hash = "sha256:5edb9b033dd55cecead9303370e6854c1a3b979669bde1c46024cde0228405b1", size = 428449, upload-time = "2026-11-26T15:38:52.262Z" },
 ]
 
 [[package]]
@@ -2309,18 +2309,18 @@ resolution-markers = [
 dependencies = [
     { name = "cuda-bindings", marker = "(sys_platform == 'linux' and extra != 'extra-13-kri-local-rag-cpu') or (extra == 'extra-13-kri-local-rag-cpu' and extra == 'extra-13-kri-local-rag-gpu')" },
     { name = "cuda-toolkit", extra = ["cublas", "cudart", "cufft", "cufile", "cupti", "cusolver", "cusparse", "nvjitlink", "nvrtc", "nvtx"], marker = "(sys_platform == 'linux' and extra != 'extra-13-kri-local-rag-cpu') or (extra == 'extra-13-kri-local-rag-cpu' and extra == 'extra-13-kri-local-rag-gpu')" },
-    { name = "filelock" },
-    { name = "fsspec" },
-    { name = "jinja2" },
-    { name = "networkx" },
+    { name = "filelock", marker = "extra != 'extra-13-kri-local-rag-cpu' or extra == 'extra-13-kri-local-rag-gpu'" },
+    { name = "fsspec", marker = "extra != 'extra-13-kri-local-rag-cpu' or extra == 'extra-13-kri-local-rag-gpu'" },
+    { name = "jinja2", marker = "extra != 'extra-13-kri-local-rag-cpu' or extra == 'extra-13-kri-local-rag-gpu'" },
+    { name = "networkx", marker = "extra != 'extra-13-kri-local-rag-cpu' or extra == 'extra-13-kri-local-rag-gpu'" },
     { name = "nvidia-cudnn-cu13", marker = "(sys_platform == 'linux' and extra != 'extra-13-kri-local-rag-cpu') or (extra == 'extra-13-kri-local-rag-cpu' and extra == 'extra-13-kri-local-rag-gpu')" },
     { name = "nvidia-cusparselt-cu13", marker = "(sys_platform == 'linux' and extra != 'extra-13-kri-local-rag-cpu') or (extra == 'extra-13-kri-local-rag-cpu' and extra == 'extra-13-kri-local-rag-gpu')" },
     { name = "nvidia-nccl-cu13", marker = "(sys_platform == 'linux' and extra != 'extra-13-kri-local-rag-cpu') or (extra == 'extra-13-kri-local-rag-cpu' and extra == 'extra-13-kri-local-rag-gpu')" },
     { name = "nvidia-nvshmem-cu13", marker = "(sys_platform == 'linux' and extra != 'extra-13-kri-local-rag-cpu') or (extra == 'extra-13-kri-local-rag-cpu' and extra == 'extra-13-kri-local-rag-gpu')" },
-    { name = "setuptools" },
-    { name = "sympy" },
+    { name = "setuptools", marker = "extra != 'extra-13-kri-local-rag-cpu' or extra == 'extra-13-kri-local-rag-gpu'" },
+    { name = "sympy", marker = "extra != 'extra-13-kri-local-rag-cpu' or extra == 'extra-13-kri-local-rag-gpu'" },
     { name = "triton", marker = "(sys_platform == 'linux' and extra != 'extra-13-kri-local-rag-cpu') or (extra == 'extra-13-kri-local-rag-cpu' and extra == 'extra-13-kri-local-rag-gpu')" },
-    { name = "typing-extensions" },
+    { name = "typing-extensions", marker = "extra != 'extra-13-kri-local-rag-cpu' or extra == 'extra-13-kri-local-rag-gpu'" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/8a/04/ff26bb464e61f83e0176deca01e72fffa779190bbb476011e89c45791589/torch-2.15.0-cp314-cp314-macosx_14_0_arm64.whl", hash = "sha256:0d2b2d9674fa0b9b3f50e83231aa6545a0b19e437a52f0af939a224faaa45515", size = 138575002, upload-time = "2026-10-28T15:17:58.526Z" },
@@ -2388,9 +2388,9 @@ resolution-markers = [
     "sys_platform != 'emscripten' and sys_platform != 'win32'",
 ]
 dependencies = [
-    { name = "numpy" },
-    { name = "pillow" },
-    { name = "torch", version = "2.15.0", source = { registry = "https://pypi.org/simple" } },
+    { name = "numpy", marker = "extra != 'extra-13-kri-local-rag-cpu' or extra == 'extra-13-kri-local-rag-gpu'" },
+    { name = "pillow", marker = "extra != 'extra-13-kri-local-rag-cpu' or extra == 'extra-13-kri-local-rag-gpu'" },
+    { name = "torch", version = "2.15.0", source = { registry = "https://pypi.org/simple" }, marker = "extra != 'extra-13-kri-local-rag-cpu' or extra == 'extra-13-kri-local-rag-gpu'" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/60/ec/ce97c46e5322b588b95be388f2c21878d014ca20838478e7aab59edd128a/torchvision-0.29.2-py3-none-macosx_14_0_arm64.whl", hash = "sha256:d412494ff011f24c884a3cffd33eba1cb45a0299d4e26c1e175113f9d3b3ebc7", size = 1823414, upload-time = "2026-10-28T15:21:31.892Z" },

@@ -24,7 +24,7 @@ dependencies = [
     "numpy>=2.3.3,<3.0.0",
     # PDFs parse via pypdf (BSD, pure-Python) — no AGPL pymupdf, no unstructured
     # ML/OCR stack. Born-digital text PDFs only (no OCR).
-    "pypdf>=6.13.3,<7.0.0",
+    "pypdf>=6.13.3,<8.0.0",
 ]
 
 # Default (no extra) installs the PyPI torch wheel (CUDA on Linux) for local dev;
