@@ -24,7 +24,7 @@ dependencies = [
     "numpy>=2.3.3,<3.0.0",
     # PDFs parse via pypdf (BSD, pure-Python) — no AGPL pymupdf, no unstructured
     # ML/OCR stack. Born-digital text PDFs only (no OCR).
-    "pypdf>=6.13.3,<7.0.0",
+    "pypdf>=6.13.3,<8.0.0",
 ]
 
 # Default (no extra) installs the PyPI torch wheel (CUDA on Linux) for local dev;
@@ -57,7 +57,7 @@ dev = [
 
 test = [
     "playwright>=1.61.0,<2.0.0",
-    "protobuf>=6.32.0,<7.0.0",
+    "protobuf>=6.32.0,<8.0.0",
     "pytest>=9.0.3,<10.0.0",  # CVE-2025-71176 (fixed in 9.0.3)
     "pytest-cov>=6.3.0,<8.0.0",
     "pytest-docker>=3.2.3,<4.0.0",
