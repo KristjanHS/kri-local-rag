@@ -22,6 +22,8 @@ BUILD_DEPS=(pyproject.toml uv.lock docker/app.Dockerfile docker/docker-compose.y
 TEST_IMAGE=${TEST_IMAGE:-kri-local-rag-app:test}
 # Centralized service list used by up/logs
 SERVICES=(weaviate ollama app-test)
+# Seconds the model warm-up may wait on a cold llama-server load (prod client allows 300).
+WARMUP_TIMEOUT=${OLLAMA_WARMUP_TIMEOUT:-900}
 
 # Minimal logging helpers
 log() { echo "$*"; }
@@ -89,6 +91,7 @@ cmd_up() {
   if (( force == 0 )) && is_env_running; then
     log "Test env (project $PROJECT_NAME) already running."
     log "Use 'make test-down' to stop it, or 'make test-logs' to view logs."
+    warm_model
     return 0
   fi
 
@@ -100,6 +103,45 @@ cmd_up() {
   log "Starting test environment (project $PROJECT_NAME)..."
   dc up -d --wait --wait-timeout 120 "${SERVICES[@]}"
   log "Test environment started."
+  warm_model
+}
+
+# Load the generation model into the stack's Ollama so tests don't pay the cold load.
+# Runs in app-test so model, URL and num_ctx come from backend.config, as the tests see them.
+warm_model() {
+  log "Warming Ollama model in test stack (timeout ${WARMUP_TIMEOUT}s)..."
+  if ! dc exec -T -e WARMUP_TIMEOUT="$WARMUP_TIMEOUT" app-test /opt/venv/bin/python3 - <<'PY'
+import os
+import sys
+
+import httpx
+
+from backend.config import OLLAMA_CONTEXT_TOKENS, OLLAMA_MODEL, get_service_url
+from backend.ollama_client import pull_if_missing
+
+timeout = int(os.environ["WARMUP_TIMEOUT"])
+if not pull_if_missing(OLLAMA_MODEL, timeout_seconds=timeout):
+    sys.exit(f"model {OLLAMA_MODEL} unavailable (pull failed)")
+payload = {
+    "model": OLLAMA_MODEL,
+    "prompt": "hi",
+    "stream": False,
+    "options": {"num_ctx": OLLAMA_CONTEXT_TOKENS, "num_predict": 1},
+}
+url = f"{get_service_url('ollama').rstrip('/')}/api/generate"
+try:
+    httpx.post(url, json=payload, timeout=timeout).raise_for_status()
+except httpx.HTTPStatusError as e:
+    sys.exit(f"warm-up of {OLLAMA_MODEL} failed: {e} {e.response.text[:300]}")
+except httpx.HTTPError as e:
+    sys.exit(f"warm-up of {OLLAMA_MODEL} failed: {e!r}")
+sys.stdout.write(f"Model {OLLAMA_MODEL} loaded (num_ctx={OLLAMA_CONTEXT_TOKENS}).\n")
+PY
+  then
+    err "ERROR: Ollama model warm-up failed (see above); test env is up but the model is not loaded."
+    err "Inspect with 'make test-logs'; raise OLLAMA_WARMUP_TIMEOUT if the load is just slow."
+    return 1
+  fi
 }
 
 cmd_down() {

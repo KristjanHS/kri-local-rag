@@ -187,7 +187,7 @@ dev-setup: ## Bootstrap dev env (venv, deps, tools)
 # =========================
 # Docker Test Environment
 # =========================
-test-up: ## Start docker test env; use FORCE=1 to rebuild
+test-up: ## Start docker test env + warm the Ollama model (OLLAMA_WARMUP_TIMEOUT=900); FORCE=1 to rebuild
 	bash scripts/dev/test-env.sh up $(if $(FORCE),--force,)
 
 test-up-force-build: ## Alias for test-up with FORCE=1
