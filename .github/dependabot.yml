@@ -22,3 +22,10 @@ updates:
         update-types:
           - "minor"
           - "patch"
+    # httpx 0.29.x is unresolvable while weaviate-client (>=4.22.0) caps
+    # httpx<0.29.0 — the bump failed the whole updater run with
+    # dependency_file_not_resolvable. Delete this entry once weaviate-client
+    # lifts the cap.
+    ignore:
+      - dependency-name: "httpx"
+        versions: ["0.29.x"]
