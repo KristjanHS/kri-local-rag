@@ -4,12 +4,13 @@ name: Enable auto-merge
 # merges itself once the required status checks (see the "Require CI tests on
 # main" ruleset) pass. Repo-level "Allow auto-merge" must stay enabled.
 #
-# Uses pull_request_target (not pull_request) so the base-branch version of this
-# workflow always runs — covering PRs from branches that predate it — and we
-# never check out the PR's code, so the write-scoped token is not exposed to it.
+# Uses pull_request: GitHub restricts pull_request_target on public repositories
+# by default, which made every run end in startup_failure. The permissions block
+# below gives same-repo PRs (Dependabot and Renovate included) the write token
+# auto-merge needs. Fork PRs always get a read-only token, so the job skips them.
 
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, reopened, ready_for_review]
     branches: [main]
 
@@ -23,7 +24,8 @@ concurrency:
 
 jobs:
   enable:
-    if: ${{ !github.event.pull_request.draft }}
+    if: >-
+      ${{ !github.event.pull_request.draft && github.event.pull_request.head.repo.full_name == github.repository }}
     runs-on: ubuntu-latest
     steps:
       - name: Enable auto-merge (merge commit)

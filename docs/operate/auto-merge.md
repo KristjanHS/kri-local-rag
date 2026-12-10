@@ -28,10 +28,10 @@ Lint, Pyright, Unit Tests and Deptry dependency health are jobs in `.github/work
   Check: `gh api repos/KristjanHS/kri-local-rag --jq '.allow_auto_merge'` → `true`.
 
 ### Workflow: `.github/workflows/enable-automerge.yml`
-- Trigger: `pull_request_target` on `[opened, reopened, ready_for_review]`, `branches: [main]`.
-- Uses `pull_request_target` (not `pull_request`) so the base-branch copy of the workflow always runs. That covers PRs from branches cut before the workflow existed. It never checks out PR code, so the write-scoped token is not exposed.
-- Skips drafts (`if: !github.event.pull_request.draft`). Mark a draft Ready for review to arm it.
-- Runs `gh pr merge --auto --merge "$PR_URL"` (merge commit, per the `dev`-is-permanent-integration convention). The PR is named explicitly via `$PR_URL` (`github.event.pull_request.html_url`) because the workflow never checks out PR code, so there is no local git context for `gh` to infer the current PR.
+- Trigger: `pull_request` on `[opened, reopened, ready_for_review]`, `branches: [main]`.
+- Uses `pull_request`, not `pull_request_target`: GitHub restricts `pull_request_target` on public repositories by default, and a restricted run ends in `startup_failure` before any job starts. The workflow's `permissions` block gives same-repo PRs, Dependabot and Renovate included, the write token that arming needs.
+- Skips drafts and fork PRs (`if:` on the job). Mark a draft Ready for review to arm it. A fork PR gets a read-only token, so arm it by hand.
+- Runs `gh pr merge --auto --merge "$PR_URL"` (merge commit, per the `dev`-is-permanent-integration convention). The PR is named explicitly via `$PR_URL` (`github.event.pull_request.html_url`) because the workflow never checks out any code, so there is no local git context for `gh` to infer the current PR.
 
 ### Rulesets (the gate)
 | Ruleset | Applies to | Enforces |
