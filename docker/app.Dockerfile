@@ -118,8 +118,7 @@ ARG APP_GID=1000
 RUN groupadd -g ${APP_GID} appgroup && \
   useradd -l -m -u ${APP_UID} -g ${APP_GID} -s /bin/bash appuser
 
-# Huggingface models cache that lives inside the image or named volume
-# TODO: make a named volume for persistance of HF cache
+# Hugging Face models cache; docker-compose.yml mounts the named volume hf_cache here
 ENV HF_HOME=/hf_cache
 
 # NB! Never rely on chown in the image for bind mounts. A bind mount hides whatever you COPY/chowned at

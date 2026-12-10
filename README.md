@@ -1,8 +1,9 @@
 # kri-local-rag
 
-Ask questions about your local PDFs offline, with Ollama and Weaviate.
+Ask questions about your local PDFs with Ollama and Weaviate, offline after the first model download.
 
 [![CI](https://github.com/KristjanHS/kri-local-rag/actions/workflows/python-lint-test.yml/badge.svg?branch=main)](https://github.com/KristjanHS/kri-local-rag/actions/workflows/python-lint-test.yml)
+[![Security scans](https://github.com/KristjanHS/kri-local-rag/actions/workflows/security_scans.yml/badge.svg?branch=main)](https://github.com/KristjanHS/kri-local-rag/actions/workflows/security_scans.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/KristjanHS/kri-local-rag/blob/main/LICENSE)
 
 ## Quick start
@@ -51,7 +52,7 @@ Tests per suite (static count of `def test_` under `tests/`): unit 52, integrati
 
 - One question peaked at 8.4 GiB of RAM across the three containers, 7.7 GiB of it Ollama with the model on an NVIDIA GPU (`docker stats`). The app container itself runs on CPU only.
 - After the first `make stack-up`, the images take 10.8 GB of disk and the model 6.1 GB (`docker image ls`, `ollama list`). Of the 10.8 GB, 8.6 GB is the pulled Ollama and Weaviate images and 2.2 GB the app image, built locally.
-- The embedding and re-ranking models download from Hugging Face on first use in each new app container, and `make ingest` starts a new one every run, so ingest needs network access.
+- The embedding and re-ranking models download from Hugging Face once, into the `hf_cache` Docker volume, so the first ingest and the first question need network access.
 - The LLM context window defaults to 8,192 tokens (`OLLAMA_CONTEXT_TOKENS` in `backend/config.py`).
 - Integration, E2E and UI tests (14 of 66) need the Docker stack and run only locally, never on GitHub CI.
 
