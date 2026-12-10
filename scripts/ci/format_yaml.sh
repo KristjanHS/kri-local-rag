@@ -6,7 +6,7 @@ set -euo pipefail
 
 if [ $# -eq 0 ]; then
   # Default directories to format if no arguments are provided.
-  yamlfmt .github/ docker/ .pre-commit-config.yaml Continue_AI_coder/ .gemini/
+  yamlfmt .github/ docker/ .pre-commit-config.yaml
 else
   # Pass through any arguments to yamlfmt.
   yamlfmt "$@"

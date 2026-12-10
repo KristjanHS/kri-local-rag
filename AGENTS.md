@@ -9,8 +9,7 @@ Python 3.13, Streamlit UI, Weaviate (vector DB), Ollama (local embeddings + LLM)
   Read this first: it covers where to run from (repo root), the `.venv/bin/python`
   interpreter, secrets policy, test/quality gates, and Conventional Commits.
 - **`.claude/rules/*.md`** — topic-specific rules (linting, logging, langchain, testing,
-  imports/deps, docker-safety, plan-hygiene, rule-authoring). Mirrored as `.cursor/rules/*.mdc`
-  for Cursor.
+  imports/deps, docker-safety, plan-hygiene, rule-authoring).
 - **`README.md`**, **`docs/dev_test_CI/README.md`**, **`docs/operate/`** — deeper reference docs.
 
 Follow those as if written for you. When in doubt about security or data handling, stop and

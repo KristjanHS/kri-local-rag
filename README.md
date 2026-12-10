@@ -37,7 +37,7 @@ Service operations and troubleshooting: [docs/operate/docker-management.md](docs
 
 ## How it was built
 
-Coding agents wrote the code; I reviewed it and steered. The agents changed over time: Cursor (`.cursor/rules/`), Codex (`.codex/`), Gemini CLI and Gemini Code Assist (`gemini.md`, `.gemini/`), Continue with open-weight models (`Continue_AI_coder/`) and Claude Code (`CLAUDE.md`, `.claude/rules/`), with `AGENTS.md` as the shared brief. Their config files stay tracked as they were used. Bigger changes began as a written plan. The plans are in [docs/plans/](docs/plans/), with finished ones under `archive/`. The method that grew out of this project is published, cleaned up, as [claudeconf](https://github.com/KristjanHS/claudeconf).
+Coding agents wrote the code; I reviewed it and steered. The agents changed over time: Cursor, Codex, Gemini CLI and Gemini Code Assist, Continue with open-weight models, and Claude Code. The current instructions are in `CLAUDE.md` and `.claude/rules/`, with `AGENTS.md` as the shared brief; the retired agents' config files are in the git history. Bigger changes began as a written plan. The plans are in [docs/plans/](docs/plans/), with finished ones under `archive/`. The method that grew out of this project is published, cleaned up, as [claudeconf](https://github.com/KristjanHS/claudeconf).
 
 ## Tests
 
