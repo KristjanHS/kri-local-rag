@@ -28,4 +28,6 @@ updates:
     # lifts the cap.
     ignore:
       - dependency-name: "httpx"
-        versions: ["0.29.x"]
+        # PEP 440 range, not "0.29.x": the npm-style wildcard never reached the
+        # updater (job definition showed "ignore-conditions":[]) on 2026-12-07.
+        versions: [">=0.29.0,<0.30.0"]
