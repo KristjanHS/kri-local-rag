@@ -99,7 +99,7 @@ Service URLs default to localhost and are overridden by env var; Docker Compose 
 
 ## Test strategy & troubleshooting
 
-Use real local models for ML components (SentenceTransformer, CrossEncoder); mock external services, DB, file I/O, and network. The offline smoke test loads the baked `EMBED_MODEL_PATH`/`RERANK_MODEL_PATH` inside the Docker image and skips locally.
+Use real local models for ML components (SentenceTransformer, CrossEncoder); mock external services, DB, file I/O, and network.
 
 ```bash
 echo "OLLAMA_URL=$OLLAMA_URL WEAVIATE_URL=$WEAVIATE_URL"   # confirm env
@@ -115,7 +115,7 @@ Model settings live in `backend/config.py`:
 
 - Env overrides: `EMBEDDING_MODEL`, `RERANK_MODEL`, `OLLAMA_MODEL`.
 - Defaults: `all-MiniLM-L6-v2` (embed), `ms-marco-MiniLM-L-6-v2` (rerank).
-- HuggingFace caches under `HF_HOME`; prod bakes the models into the image so loading needs no network.
+- HuggingFace caches under `HF_HOME` (`/hf_cache`, the `hf_cache` named volume in Docker); the models download on first use.
 - API: `load_embedder()` / `load_reranker()` from `backend.models` (cached).
 
 ## Docker & wheels

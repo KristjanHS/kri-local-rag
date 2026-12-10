@@ -39,7 +39,7 @@ log_message "INFO" "Shutting down project containers and removing volumes"
 echo "--- Shutting down project containers and removing volumes... ---"
 
 # The --file flag allows this script to be run from the project root.
-# --volumes removes the named volumes (weaviate_db, ollama_models).
+# --volumes removes the named volumes (weaviate_db, hf_cache).
 # --remove-orphans cleans up any containers that are not defined in the compose file.
 docker compose --file "$DOCKER_COMPOSE_FILE" down --volumes --remove-orphans 2>&1 | tee -a "$LOG_FILE"
 

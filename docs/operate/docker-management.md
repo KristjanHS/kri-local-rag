@@ -50,7 +50,7 @@ RERANKER_CROSS_ENCODER_OPTIMIZATIONS=false
 
 ## Service Operations
 
-`make stack-up` builds and starts all services and waits on their healthchecks (`compose up --wait`). `make stack-down` stops them and keeps the volumes. `make stack-reset` deletes the project's containers, images and Weaviate volume, then prunes unused Docker data across the whole host.
+`make stack-up` builds and starts all services and waits on their healthchecks (`compose up --wait`). `make stack-down` stops them and keeps the volumes. `make stack-reset` deletes the project's containers, images and named volumes (Weaviate data, Hugging Face models), then prunes unused Docker data across the whole host.
 
 ```bash
 # Rebuild just the app image
@@ -191,9 +191,10 @@ The next `make stack-up` rebuilds the app image and pulls Weaviate and Ollama ag
 
 ### Step 3: Verify Data Preservation
 
-Two data stores survive the cleanup:
+Three data stores survive the cleanup:
 - `kri-local-rag_weaviate_db`: the named volume holding the Weaviate database.
 - `model_cache/`: the bind mount holding downloaded Ollama models.
+- `kri-local-rag_hf_cache`: the named volume holding the Hugging Face embedding and re-ranking models.
 
 ## Destructive Reset (Delete Volumes)
 
