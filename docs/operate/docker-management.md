@@ -204,4 +204,4 @@ To wipe all app data managed by Compose, use:
 make stack-reset
 ```
 
-It asks you to type "yes", then removes the project's containers, its `kri-local-rag-*` images and the `weaviate_db` volume. Its last step runs `docker system prune -a -f`, which acts on the whole host: it deletes every stopped container, every unused network, every image no container uses and the build cache, from all projects. Ollama models in `model_cache/` stay on disk, since that is a bind mount. Back up Weaviate first if needed.
+It asks you to type "yes", then removes the project's containers, its `kri-local-rag-*` images and the `weaviate_db` and `hf_cache` volumes. Its last step runs `docker system prune -a -f`, which acts on the whole host: it deletes every stopped container, every unused network, every image no container uses and the build cache, from all projects. Ollama models in `model_cache/` stay on disk, since that is a bind mount. Back up Weaviate first if needed.
