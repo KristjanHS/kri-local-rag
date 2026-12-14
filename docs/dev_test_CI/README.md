@@ -4,11 +4,11 @@ Reference for dev setup, the test suites, and the CI/release pipeline. Run comma
 
 ## Setup
 
-- Prerequisites: Python 3.14, Docker (optional, for the full stack).
+- Prerequisites: Python 3.14, [uv](https://docs.astral.sh/uv/getting-started/installation/), Docker (optional, for the full stack).
 - Full dev environment (venv, deps, system tools): `make dev-setup`, then `source .venv/bin/activate`.
 - Host Python against the Docker services: `make uv-sync-test` syncs the test group into `.venv`. On the host, `OLLAMA_URL` and `WEAVIATE_URL` default to `http://localhost:11434` and `http://localhost:8080`. Compose sets the container hostnames.
 - Shared git hooks: `make setup-hooks` sets `core.hooksPath` to `scripts/git-hooks/`, so git runs that folder's `pre-commit` and `pre-push` hooks and ignores `.git/hooks/`.
-- Import strategy (editable install, never `PYTHONPATH`): see `.claude/rules/python-imports-and-deps.md`. `kri_local_rag.egg-info/` carries the package metadata that drives editable installs and module discovery.
+- Import strategy (editable install, never `PYTHONPATH`): see `.claude/rules/python-imports-and-deps.md`.
 
 ## Running tests
 
@@ -17,11 +17,10 @@ Suites map to folders (`tests/unit|integration|e2e|ui`; defined in `.claude/rule
 ```bash
 make unit                                    # fast, sockets blocked
 make e2e                                     # host pytest vs localhost services (see ## E2E tests)
+.venv/bin/playwright install chromium        # once, for the UI test
 .venv/bin/python -m pytest tests/ui --no-cov -q   # Playwright/Streamlit
 make pre-push                                # the pre-push hook with every step on
 ```
-
-Integration tests need real services. E2E tests run the full stack in two modes.
 
 ## Test notifications
 
@@ -37,15 +36,13 @@ VS Code: Ctrl+Shift+P -> "Tasks: Run Task" -> "Run Tests with Notifications". Lo
 
 ## Integration tests
 
-Real local models with mocked external services. Two ways to run:
+Most of these run real local models. Tests marked `requires_weaviate` or `requires_ollama` also need that service up and skip without it. Two ways to run:
 
 ```bash
 # Docker (recommended)
-export TEST_DOCKER=true
 make test-up && make test-integration && make test-down
 
 # Local
-export TEST_DOCKER=false
 make integration PYTEST_ARGS='-v'
 ```
 
@@ -67,7 +64,7 @@ in a test.
 ```bash
 # Mode 1, host: pytest runs on the host against localhost services.
 make e2e                 # targets whichever stack is up (live OR test); auto-
-                         # starts the live stack if none. PRESERVE=0 to stack-down after.
+                         # starts the live stack if none, and leaves it running.
 
 # Mode 2, in-container: pytest runs inside the app-test container (hermetic, CI-faithful).
 make test-up && make test-e2e && make test-down
@@ -76,8 +73,7 @@ make test-up && make test-e2e && make test-down
 Because the test stack reuses the live host ports (`8080/50051/11434/8501`), the
 two stacks can't run at once. `make e2e` hits `http://localhost:8080`, while
 `make test-e2e` hits the compose hostname `http://weaviate:8080` from inside the
-container. `make e2e`
-needs the `kri-local-rag-app:latest` image or it skips; `make test-e2e` needs a
+container. `make e2e` needs the `kri-local-rag-app:latest` image or it skips; `make test-e2e` needs a
 running test stack (`make test-up`).
 
 ## Test markers
@@ -99,7 +95,7 @@ Service URLs default to localhost and are overridden by env var; Docker Compose 
 
 ## Test strategy & troubleshooting
 
-Use real local models for ML components (SentenceTransformer, CrossEncoder); mock external services, DB, file I/O, and network.
+In integration tests, use real local models (SentenceTransformer, CrossEncoder). In unit tests, mock external services, DB, file I/O, and network.
 
 ```bash
 echo "OLLAMA_URL=$OLLAMA_URL WEAVIATE_URL=$WEAVIATE_URL"   # confirm env
@@ -136,8 +132,7 @@ make sync SYNC_EXTRA="--extra cpu"   # CPU-only box → slim +cpu wheels
 ./run_uv.sh --extra cpu              # equivalent direct invocation
 ```
 
-CI passes `SYNC_EXTRA="--extra cpu"` (CPU-only runners). A bare `uv sync` with no
-extra is now the *intended* GPU path, not a footgun. To switch an existing checkout
+CI passes `SYNC_EXTRA="--extra cpu"` (CPU-only runners). To switch an existing checkout
 between variants, recreate the venv clean (`rm -rf .venv` then re-sync). Swapping
 CUDA wheel families in place can corrupt the shared PEP-420 `nvidia/` namespace dir.
 
@@ -172,9 +167,15 @@ CodeQL and Semgrep have separate local jobs for Act; their GitHub jobs skip unde
 
 ## Pre-push sequence (Act)
 
-`git push` runs this gate locally via Act, in order. All steps block except CodeQL:
+By default the hook runs only Pyright and the unit tests on `git push`. `make pre-push` runs every step, in this order:
 
-1. Pyright (types) 2. Lint (`ruff check` + `ruff format --check`) 3. Fast tests 4. Semgrep 5. CodeQL (informational locally).
+1. Ruff format and autofix (edits files), then yamlfmt
+2. Pyright
+3. Unit tests, through Act when Act and Docker are available, otherwise `make unit`
+4. Semgrep
+5. CodeQL through Act, skipped without it
+
+Ruff, Pyright and the unit tests block the push. The yamlfmt, Semgrep and CodeQL steps only report. Set `SKIP_LINT`, `SKIP_PYRIGHT`, `SKIP_TESTS` or `SKIP_LOCAL_SEC_SCANS` to `0` to run a step, `1` to skip it.
 
 ## Act CLI
 
@@ -190,7 +191,7 @@ act workflow_dispatch -j lint                            # single job
 
 ## Pre-commit framework
 
-After `make setup-hooks`, the `scripts/git-hooks/pre-commit` hook runs the framework on the staged files at every `git commit`. Skip `pre-commit install`: it refuses to run while `core.hooksPath` is set. Run all hooks on all files with `make pre-commit`, or one via `pre-commit run ruff`. Tools: Ruff, YAMLfmt, Actionlint, Hadolint, Bandit, Pyright, Detect-secrets. Config: `.pre-commit-config.yaml`, `.secrets.baseline`.
+After `make setup-hooks`, the `scripts/git-hooks/pre-commit` hook runs the framework on the staged files at every `git commit`. Skip `pre-commit install`: it refuses to run while `core.hooksPath` is set. Run all hooks on all files with `make pre-commit`, or one via `pre-commit run ruff`. Tools: Ruff, YAMLfmt, Actionlint, Hadolint, Bandit, Deptry, Detect-secrets. Pyright runs in the pre-push hook instead. Config: `.pre-commit-config.yaml`, `.secrets.baseline`.
 
 ```bash
 pre-commit autoupdate                # refresh hook versions
@@ -200,6 +201,6 @@ make ruff-fix                         # autofix lint
 
 ## Release process
 
-`./scripts/ci/promote_dev_to_main.sh` promotes `dev` -> `main` (flags: `--dry-run`, `--prefer-dev-all`). It checks a clean tree, runs ruff + fast pytest on `dev`, fast-forwards/merges `main`, re-checks, pushes `origin/main`, returns to `dev`. Needs a local venv and push rights.
+`./scripts/ci/promote_dev_to_main.sh` promotes `dev` -> `main` (flags: `--dry-run`, `--prefer-dev-all`, `--create-pr`). It checks a clean tree, runs ruff + pytest on `dev`, fast-forwards/merges `main`, re-checks, pushes `origin/main`, returns to `dev`. Needs a local venv and push rights.
 
-Failures: merge conflicts -> resolve or `--prefer-dev-all`; CI failures -> `logs/pre-push.log` then the cleanup script; branch protection "PRs only" -> open the PR manually.
+Failures: merge conflicts -> resolve or `--prefer-dev-all`; CI failures -> `logs/pre-push.log` then the cleanup script; branch protection "PRs only" -> re-run with `--create-pr` (needs `gh`) or open the PR manually.

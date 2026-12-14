@@ -9,26 +9,7 @@ Run every command from the repo root. The compose file lives at `docker/docker-c
 | weaviate | Vector database | 8080 |
 | ollama | LLM server | 11434 |
 | app | Streamlit UI + backend | 8501 |
-| ingester (profile: ingest) | One-off ingestion utility | none |
-
-## Service Details
-
-### Weaviate (Vector Database)
-- Purpose: stores document embeddings.
-- Data: named volume `weaviate_db`.
-
-### Ollama (LLM Server)
-- Purpose: local LLM inference.
-- Models: bind mount `model_cache/` in the repo root.
-
-### app (Application + UI)
-- Purpose: main RAG application (Streamlit UI + backend).
-- Port: 8501.
-- Depends on: weaviate, ollama.
-
-### ingester (One-off ingestion)
-- Purpose: batch ingest documents from `data/`.
-- Profile: `ingest`.
+| ingester (profile: ingest) | One-off ingestion of `data/` | none |
 
 ## Ports and environment
 
@@ -44,8 +25,7 @@ For the host-side CLI, copy `.env.example` to `.env` and adjust:
 LOG_LEVEL=INFO
 OLLAMA_MODEL=gemma4:e4b-it-qat      # default from backend/config.py
 OLLAMA_CONTEXT_TOKENS=8192
-RETRIEVER_EMBEDDING_TORCH_COMPILE=false
-RERANKER_CROSS_ENCODER_OPTIMIZATIONS=false
+TRANSFORMERS_OFFLINE=0               # the example file sets 1, which blocks the first model download
 ```
 
 ## Service Operations

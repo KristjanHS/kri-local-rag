@@ -43,10 +43,13 @@ Coding agents wrote the code; I reviewed it and steered. The agents changed over
 ## Tests
 
 ```bash
+make uv-sync-test SYNC_EXTRA="--extra cpu"     # once: creates .venv, needs uv
 make unit
 ```
 
-Tests per suite (static count of `def test_` under `tests/`): unit 52, integration 11, E2E 2, UI 1. CI runs Ruff lint, Pyright, the unit tests and Deptry on pull requests to `main` or `dev`, on pushes to `main`, and weekly. Every pull request also runs CodeQL and Semgrep. `uv audit` and Trivy run weekly and on pull requests that touch dependencies or Docker files. Setup, suites and the CI flow: [docs/dev_test_CI/README.md](docs/dev_test_CI/README.md).
+Tests per suite (`pytest --collect-only`): unit 52, integration 10, E2E 2, UI 1.
+
+CI runs Ruff lint, Pyright, the unit tests and Deptry on pull requests to `main` or `dev`, on pushes to `main`, and weekly. Every pull request also runs CodeQL and Semgrep. `uv audit` and Trivy run weekly and on pull requests that touch dependencies or Docker files. Setup, suites and the CI flow: [docs/dev_test_CI/README.md](docs/dev_test_CI/README.md).
 
 ## Limits
 
@@ -54,7 +57,7 @@ Tests per suite (static count of `def test_` under `tests/`): unit 52, integrati
 - After the first `make stack-up`, the images take 10.8 GB of disk and the model 6.1 GB (`docker image ls`, `ollama list`). Of the 10.8 GB, 8.6 GB is the pulled Ollama and Weaviate images and 2.2 GB the app image, built locally.
 - The embedding and re-ranking models download from Hugging Face once, into the `hf_cache` Docker volume, so the first ingest and the first question need network access.
 - The LLM context window defaults to 8,192 tokens (`OLLAMA_CONTEXT_TOKENS` in `backend/config.py`).
-- Integration, E2E and UI tests (14 of 66) need the Docker stack and run only locally, never on GitHub CI.
+- Integration, E2E and UI tests (13 of 65) run only locally, never on GitHub CI. The two E2E tests and three of the integration tests need Weaviate or Ollama running.
 
 ## License
 
