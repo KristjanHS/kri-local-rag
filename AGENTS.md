@@ -1,7 +1,7 @@
 # AGENTS.md — Instructions for Coding Agents
 
 Local RAG system: document ingestion → vector index → retrieval → answer.
-Python 3.13, Streamlit UI, Weaviate (vector DB), Ollama (local embeddings + LLM), Docker Compose.
+Python 3.14, Streamlit UI, Weaviate (vector DB), Ollama (local embeddings + LLM), Docker Compose.
 
 **This file is a pointer.** To avoid drift, all project instructions live in one place:
 

@@ -2,13 +2,15 @@
 
 Ask questions about your local PDFs with Ollama and Weaviate, offline after the first model download.
 
+For one person on their own machine: there is no login and no multi-user setup. Status: maintained, with dependency updates from Renovate and Dependabot.
+
 [![CI](https://github.com/KristjanHS/kri-local-rag/actions/workflows/python-lint-test.yml/badge.svg?branch=main)](https://github.com/KristjanHS/kri-local-rag/actions/workflows/python-lint-test.yml)
 [![Security scans](https://github.com/KristjanHS/kri-local-rag/actions/workflows/security_scans.yml/badge.svg?branch=main)](https://github.com/KristjanHS/kri-local-rag/actions/workflows/security_scans.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/KristjanHS/kri-local-rag/blob/main/LICENSE)
 
 ## Quick start
 
-Prerequisites: Docker with Docker Compose, GNU Make, and an NVIDIA GPU with the NVIDIA Container Toolkit, on Linux or WSL2. The compose file reserves every NVIDIA GPU for the Ollama container, so the stack does not start without one.
+Prerequisites: Docker with Docker Compose, GNU Make, and an NVIDIA GPU with the NVIDIA Container Toolkit, on Linux or WSL2. The compose file reserves every NVIDIA GPU for the Ollama container, so the stack does not start without one. About 16 GB of RAM: one question peaked at 8.4 GiB across the three containers (see Limits), and WSL2 gives Docker half the host's RAM by default.
 
 ```bash
 git clone https://github.com/KristjanHS/kri-local-rag.git && cd kri-local-rag
@@ -38,7 +40,7 @@ Service operations and troubleshooting: [docs/operate/docker-management.md](docs
 
 ## How it was built
 
-Coding agents wrote the code; I reviewed it and steered. The agents changed over time: Cursor (`.cursor/rules/`), Codex (`.codex/`), Gemini CLI and Gemini Code Assist (`gemini.md`, `.gemini/`), Continue with open-weight models (`Continue_AI_coder/`) and Claude Code (`CLAUDE.md`, `.claude/rules/`), with `AGENTS.md` as the shared brief. Their config files stay tracked as they were used. Bigger changes began as a written plan. The plans are in [docs/plans/](docs/plans/), with finished ones under `archive/`. The method that grew out of this project is published, cleaned up, as [claudeconf](https://github.com/KristjanHS/claudeconf).
+Coding agents wrote the code; I reviewed it and steered. The agents changed over time: Cursor (`.cursor/rules/`), Codex (`.codex/`), Gemini CLI and Gemini Code Assist (`gemini.md`, `.gemini/`), Continue with open-weight models (`Continue_AI_coder/`) and Claude Code (`CLAUDE.md`, `.claude/rules/`), with `AGENTS.md` as the shared brief. Their config files stay tracked as they were used. One agent change I reverted: a Claude Code session deleted these configs as retired ([`a049f09`](https://github.com/KristjanHS/kri-local-rag/commit/a049f09)), and I restored them ([`a8a86a8`](https://github.com/KristjanHS/kri-local-rag/commit/a8a86a8)) because they record how the project was built. Bigger changes began as a written plan. The plans are in [docs/plans/](docs/plans/), with finished ones under `archive/`. The method that grew out of this project is published, cleaned up, as [claudeconf](https://github.com/KristjanHS/claudeconf).
 
 ## Tests
 

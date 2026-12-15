@@ -25,7 +25,7 @@ For the host-side CLI, copy `.env.example` to `.env` and adjust:
 LOG_LEVEL=INFO
 OLLAMA_MODEL=gemma4:e4b-it-qat      # default from backend/config.py
 OLLAMA_CONTEXT_TOKENS=8192
-TRANSFORMERS_OFFLINE=0               # the example file sets 1, which blocks the first model download
+TRANSFORMERS_OFFLINE=0               # 1 blocks the first model download; set it only after that
 ```
 
 ## Service Operations

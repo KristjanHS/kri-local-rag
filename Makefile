@@ -51,14 +51,15 @@ help: ## Show this help (grouped)
 	  }
 	  # Detect section banners of the form:\n# =========================\n# Name\n# =========================
 	  /^# =+/ { if (saw_sep == 0) { saw_sep = 1 } else if (saw_sep == 1 && pending != "") { section = pending; pending = ""; saw_sep = 0 } ; next }
-	  saw_sep == 1 && match($$0, /^# (.+)$$/, m) { pending = m[1]; next }
+	  # POSIX awk only (no 3-arg match, no \s): Debian/Ubuntu default awk is mawk.
+	  saw_sep == 1 && /^# .+$$/ { pending = substr($$0, 3); next }
 
 	  # Targets with inline help "## description"
 	  /^[a-zA-Z0-9_.-]+:.*##/ {
-	    tgt = $$1; gsub(/^\s+|\s+$$/, "", tgt);
+	    tgt = $$1; gsub(/^[ \t]+|[ \t]+$$/, "", tgt);
 	    # Recompute desc from original line to preserve colons before ##
 	    idx = index($$0, "##"); desc = substr($$0, idx + 2);
-	    gsub(/^\s+/, "", desc);
+	    gsub(/^[ \t]+/, "", desc);
 	    sec = (section == "" ? "Other" : section);
 	    if (sec != last) { if (last != "") print ""; print sec ":"; last = sec }
 	    printf "  %-22s %s\n", tgt, desc;
@@ -167,8 +168,8 @@ ollama-pull: ## Pull Ollama model in container (MODEL=...)
 # the live stack (`make stack-up`) OR a running test stack (`make test-up`); with none
 # up it auto-starts the live (default-project) stack. The container-CLI test execs into
 # that stack's app container, so it exercises the packaged image either way.
-# Needs Docker + kri-local-rag-app:latest (else tests skip, they don't fail). Set PRESERVE=0 to stack-down.
-e2e: ## Run E2E on host vs whichever stack is up (live or test); auto-starts the live stack if none. Needs kri-local-rag-app:latest else skips. PRESERVE=0 to stack-down
+# Needs Docker + kri-local-rag-app:latest (else tests skip, they don't fail).
+e2e: ## Run E2E on host vs whichever stack is up (live or test); auto-starts the live stack if none. Needs kri-local-rag-app:latest else skips
 	@set -euo pipefail; \
 	EXIT=0; \
 	$(PYTEST) tests/e2e $(PYTEST_BASE) $${PYTEST_ARGS:-} || EXIT=$$?; \

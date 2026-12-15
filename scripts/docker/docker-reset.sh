@@ -19,7 +19,9 @@ NC='\033[0m' # No Color
 
 # --- Confirmation Prompt ---
 log_message "INFO" "Starting Docker reset script"
-echo -e "${RED}WARNING: This script will permanently delete all Docker containers, volumes (including the Weaviate database and Ollama models), and custom images associated with this project.${NC}"
+echo -e "${RED}WARNING: This script will permanently delete this project's containers, its kri-local-rag-* images and its volumes (the Weaviate database and the Hugging Face model cache).${NC}"
+echo -e "${RED}It then runs 'docker system prune -a -f', which deletes unused containers, networks, images and build cache from ALL projects on this host.${NC}"
+echo -e "${RED}Ollama models in model_cache/ are kept (bind mount, not a volume).${NC}"
 echo -e "${RED}This is a destructive operation and cannot be undone.${NC}"
 echo ""
 read -p "Are you sure you want to continue? Type 'yes' to proceed: " confirmation
